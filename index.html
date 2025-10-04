@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PT KING TRANS GROUP INDONESIA</title>
+  <meta name="description" content="Jasa travel & charter terpercaya: PT KING TRANS GROUP INDONESIA." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.85em%22 font-size=%2280%22>🚐</text></svg>">
+
+  <style>
+    :root{
+      --brand:#0b74e5;
+      --brand-2:#1ea1fa;
+      --ink:#0f172a;
+      --ink-2:#334155;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --line:#e2e8f0;
+      --accent:#22c55e;
+      --warn:#f59e0b;
+      --shadow:0 8px 30px rgba(2,21,46,.08);
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:var(--bg);color:var(--ink);}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{max-width:1200px;margin-inline:auto;padding:0 1rem}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.85));
+      backdrop-filter:saturate(180%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.75rem 0;}
+    .brand img.logo-img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(2,21,46,.12))}
+    .brand .logo-fallback{width:40px;height:40px;border-radius:12px;display:none;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;font-weight:900;box-shadow:var(--shadow);}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);}
+    .brand .logo-fallback{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;font-weight:900;box-shadow:var(--shadow);}
+    .nav a.btn{padding:.6rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);}
+    .nav a.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:none;box-shadow:var(--shadow)}
+    .navlinks{display:flex;gap:.5rem;align-items:center}
+    @media (max-width:720px){.navlinks{display:none}}
+
+    .hero{position:relative;isolation:isolate;background:
+        radial-gradient(1200px 400px at 10% 0%, rgba(255,255,255,.25), transparent 60%),
+        radial-gradient(1200px 400px at 90% 10%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(180deg, #e9f5ff 0%, #cfeaff 25%, #b0ddff 45%, #7ec6ff 70%, #4eaaf8 100%);
+      color:#072a54;}
+    .hero .inner{padding:3.5rem 0 6rem}
+    .hero h1{font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.1;margin:0 0 .6rem;font-weight:900;letter-spacing:-.02em;color:#062a54;}
+    .hero p{margin:0 0 1.25rem;color:#0b335f}
+    .cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+    .cta .chip{background:#ffffffd9;border:1px solid #ffffff88;border-radius:999px;padding:.6rem 1rem;box-shadow:var(--shadow)}
+    .cta .chip.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:none}
+    .wave{position:absolute;inset:auto 0 -1px 0;height:80px;z-index:-1;background:
+       radial-gradient(1000px 80px at 0% 0%, rgba(255,255,255,.7), transparent 70%),
+       radial-gradient(1000px 80px at 100% 0%, rgba(255,255,255,.7), transparent 70%),
+       linear-gradient(180deg,#fff, #fff);
+      clip-path:path("M0,40 C200,120 400,-20 600,40 C800,100 1000,0 1200,50 L1200,200 L0,200 Z");}
+
+    section{padding:3rem 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+    .grid{display:grid;gap:1rem}
+    @media (min-width:900px){.grid-2{grid-template-columns:1.3fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+    h2{font-size:clamp(1.4rem,2.4vw,2rem);margin:0 0 .75rem}
+    .muted{color:var(--ink-2)}
+    .badge{font-size:.8rem;padding:.25rem .55rem;border-radius:999px;background:#e6f4ff;color:#0b74e5;border:1px solid #bfe2ff}
+
+    .slider{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+    .slides{display:flex;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .slide{min-width:100%;height:100%;position:relative}
+    .slide img{width:100%;height:100%;object-fit:cover;filter:contrast(1.02) saturate(1.02)}
+    .slide .caption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.45);color:#fff;padding:.4rem .6rem;border-radius:.6rem;font-size:.9rem}
+    .slider .navbtn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:1px solid var(--line);width:42px;height:42px;border-radius:999px;display:grid;place-items:center;cursor:pointer;user-select:none;box-shadow:var(--shadow)}
+    .slider .navbtn:hover{background:#fff}
+    .slider .prev{left:10px}
+    .slider .next{right:10px}
+    .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+    .dots button{width:8px;height:8px;border-radius:999px;border:none;background:rgba(255,255,255,.6)}
+    .dots button.active{background:#fff;width:28px}
+
+    form .row{display:grid;gap:.75rem}
+    @media(min-width:720px){form .row.two{grid-template-columns:1fr 1fr}}
+    label{display:block;font-weight:600;margin:.25rem 0}
+    input,select,textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+    textarea{min-height:110px;resize:vertical}
+    .help{font-size:.85rem;color:var(--ink-2)}
+    .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.75rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:none}
+    .btn.ghost{background:transparent}
+    .note{font-size:.85rem;color:var(--ink-2)}
+
+    footer{padding:2.5rem 0;border-top:1px solid var(--line);background:#fff}
+    .foot{display:grid;gap:1rem}
+    @media(min-width:900px){.foot{grid-template-columns:2fr 1fr 1fr}}
+
+    .wa-float{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:999px;background:#25D366;color:white;box-shadow:var(--shadow)}
+    .wa-float .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+    .sr-only{position:absolute;clip:rect(1px,1px,1px,1px);padding:0;border:0;height:1px;width:1px;overflow:hidden}
+
+    /* === Tarif Table === */
+    .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+    .toolbar > *{flex:1 1 180px}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px}
+    thead th{text-align:left;font-size:.9rem;color:var(--ink-2)}
+    tbody tr{background:#fff;border:1px solid var(--line)}
+    tbody td{padding:.7rem .8rem}
+    tbody tr{border-radius:12px;box-shadow:var(--shadow)}
+    tbody tr td:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px}
+    tbody tr td:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px}
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="container nav">
+      <div class="brand">
+        <img class="logo-img" src="kg.png" alt="Logo PT KING TRANS GROUP INDONESIA" onerror="this.closest('.brand').querySelector('.logo-fallback').style.display='grid'; this.style.display='none';">
+    
+        <div>
+          <div>PT KING TRANS GROUP</div>
+          <small class="muted">INDONESIA</small>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Navigasi utama">
+        <a href="#pemesanan" class="btn">Pemesanan</a>
+        <a href="#armada" class="btn">Armada</a>
+        <a href="#promo" class="btn">Promo</a>
+        <a href="#visi-misi" class="btn">Visi & Misi</a>
+        <a href="#kontak" class="btn primary">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Sambutan">
+    <div class="container inner">
+      <span class="badge">Travel & Charter • Door to Door</span>
+      <h1>Perjalanan Nyaman, Harga Transparan, Pelayanan Bintang Lima.</h1>
+      <p>Partner perjalanan Anda untuk rute Sumatera–Jawa. Tanpa ribet, tanpa bagian pesawat & bus—fokus pada armada darat dan layanan charter.</p>
+      <div class="cta">
+        <a class="chip primary" href="#pemesanan">Pesan Sekarang</a>
+        <a class="chip" href="#armada">Lihat Armada</a>
+        </div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <section id="visi-misi">
+    <div class="container grid grid-2">
+      <div class="card">
+        <h2>Visi</h2>
+        <p class="muted">Menjadi perusahaan transportasi darat terpercaya di Indonesia yang mengedepankan keselamatan, ketepatan waktu, dan kenyamanan pelanggan melalui inovasi layanan yang berkelanjutan.</p>
+      </div>
+      <div class="card">
+        <h2>Misi</h2>
+        <ul class="muted" style="margin:0;padding-left:1.2rem;display:grid;gap:.4rem">
+          <li>Menyediakan armada terawat dan pengemudi profesional bersertifikat.</li>
+          <li>Memberikan pengalaman pemesanan yang mudah, cepat, dan transparan.</li>
+          <li>Mengutamakan standar keselamatan perjalanan dan layanan 24/7.</li>
+          <li>Menawarkan harga kompetitif serta promo berkala.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="armada">
+    <div class="container">
+      <h2>Galeri Armada</h2>
+      <p class="muted">
+      <div class="card">
+        <div class="gallery grid grid-3" aria-label="Galeri Armada">
+          <!-- Ganti src sesuai file Master -->
+          <figure>
+            <img src="reborn.jpg" alt="MPV Premium" />
+            <figcaption class="muted"></figcaption>
+          </figure>
+          <figure>
+            <img src="commuter.jpg" alt="Minibus Executive" />
+            <figcaption class="muted"></figcaption>
+          </figure>
+          <figure>
+            <img src="hiace.jpg" alt="Hiace Long" />
+            <figcaption class="muted"></figcaption>
+          </figure>
+          <figure>
+            <img src="ELF.JPG" alt="Elf Long" />
+            <figcaption class="muted"></figcaption>
+          </figure>
+          <figure>
+            <img src="avanza.jpg" alt="SUV Comfort" />
+            <figcaption class="muted"></figcaption>
+          </figure>
+          <!-- Contoh
+      </div>
+    </div>
+  </section>
+
+
+  <!-- === TARIF RUTE === -->
+    <section id="pemesanan">
+    <div class="container grid grid-2">
+      <div class="card">
+        <h2>Form Pemesanan</h2>
+        <p class="muted">Isi data berikut. Klik “Kirim via WhatsApp” untuk terhubung otomatis ke admin. Gunakan tombol <em>Pilih</em> pada tabel tarif di atas agar asal–tujuan terisi otomatis.</p>
+
+        <form id="orderForm" autocomplete="on">
+          <div class="row two">
+            <div>
+              <label for="nama">Nama Lengkap</label>
+              <input id="nama" name="nama" type="text" placeholder="Nama Anda" required />
+            </div>
+            <div>
+              <label for="telp">No. Telepon</label>
+              <input id="telp" name="telp" type="tel" placeholder="08xxxxxxxxxx" required />
+            </div>
+          </div>
+
+          <div class="row two">
+            <div>
+              <label for="asalSelect">Kota Asal</label>
+              <select id="asalSelect" name="asal" required>
+                <option value="" disabled selected>Pilih Asal</option>
+              </select>
+            </div>
+            <div>
+              <label for="tujuanSelect">Kota Tujuan</label>
+              <select id="tujuanSelect" name="tujuan" required>
+                <option value="" disabled selected>Pilih Tujuan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row two">
+            <div>
+              <label for="tanggal">Tanggal Berangkat</label>
+              <input id="tanggal" name="tanggal" type="date" required />
+            </div>
+            <div>
+              <label for="penumpang">Jumlah Penumpang</label>
+              <select id="penumpang" name="penumpang" required>
+                <option value="" disabled selected>Pilih</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="jenis">Jenis Layanan</label>
+              <select id="jenis" name="jenis" required>
+                <option value="" disabled selected>Pilih layanan</option>
+                <option>Travel Reguler</option>
+                <option>Charter / Drop-only</option>
+                <option>Cargo Kilat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="catatan">Catatan Tambahan</label>
+              <textarea id="catatan" name="catatan" placeholder="Alamat penjemputan, permintaan kursi, dsb."></textarea>
+              <div class="help">Dengan mengirim, Anda menyetujui syarat & ketentuan layanan.</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" id="cekTarif">Cek Tarif Rute</button>
+            <button type="button" class="btn primary" id="sendWa">Kirim via WhatsApp</button>
+            <button type="reset" class="btn ghost">Reset</button>
+          </div>
+          <div class="note" id="estPrice"></div>
+        </form>
+      </div>
+
+      <aside class="card" aria-label="Info Kontak">
+        <h2>Kontak & Media Sosial</h2>
+        <p class="muted">Hubungi kami untuk informasi rute, harga, atau kerja sama.</p>
+        <ul style="list-style:none;padding:0;display:grid;gap:.6rem">
+          <li>📞 <a href="tel:+6281234567890">+62 812-3456-7890</a></li>
+          <li>💬 <a id="waLinkSide" href="https://wa.me/6289654649436" target="_blank" rel="noopener">Whatsapp 0896-5464-9436</a></li>
+          <li>📸 <a href="https://instagram.com/Kingtrans.id" target="_blank" rel="noopener">@Kingtrans.id</a></li>
+          <li>📧 <a href="mailto:cs@kingtrans.co.id">cs@kingtrans.co.id</a></li>
+        </ul>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:1rem 0">
+        <h3>Keunggulan</h3>
+        <ul class="muted" style="padding-left:1.2rem;display:grid;gap:.4rem">
+          <li>Penjemputan–pengantaran <em>door to door</em>.</li>
+          <li>Driver berpengalaman & ramah.</li>
+          <li>Armada bersih, AC dingin, gratis 1x air mineral.</li>
+          <li>Tracking dan konfirmasi jadwal jelas.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <footer id="kontak">
+    <div class="container foot">
+      <div>
+        <strong>PT KING TRANS GROUP INDONESIA</strong>
+        <p class="muted">Jalan panglima polim gang beruang no 2 sukamenanti kec kedaton bandar lampung</p>
+        <p class="muted">Operasional: 06.00–22.00 WIB • Layanan darurat 24/7</p>
+      </div>
+      <div>
+        <strong>Layanan</strong>
+        <ul style="list-style:none;padding:0;display:grid;gap:.4rem" class="muted">
+          <li>Travel Reguler Antar Kota</li>
+          <li>Charter & Corporate</li>
+          <li>Pengiriman Paket Kilat</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Tautan</strong>
+        <ul style="list-style:none;padding:0;display:grid;gap:.4rem">
+          <li><a href="#pemesanan">Pemesanan</a></li>
+          <li><a href="#armada">Galeri Armada</a></li>
+          <li><a href="#promo">Galeri Promo</a></li>
+          <li><a href="#visi-misi">Visi & Misi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:1rem">
+      <hr style="border:none;border-top:1px solid var(--line);margin:1rem 0">
+      <small class="muted">© <span id="year"></span> PT KING TRANS GROUP INDONESIA. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6289654649436" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <span aria-hidden="true">🟢</span><span>Chat Admin</span><span class="dot" aria-hidden="true"></span>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function initSlider(wrapper){
+      const slidesWrap = wrapper.querySelector('.slides');
+      const slides = [...wrapper.querySelectorAll('.slide')];
+      const prev = wrapper.querySelector('.prev');
+      const next = wrapper.querySelector('.next');
+      const dotsWrap = wrapper.querySelector('.dots');
+      let idx = 0, auto, hover=false;
+      function renderDots(){
+        dotsWrap.innerHTML = '';
+        slides.forEach((_,i)=>{
+          const b = document.createElement('button');
+          if(i===idx) b.classList.add('active');
+          b.addEventListener('click',()=>{ idx=i; update(); resetAuto(); });
+          dotsWrap.appendChild(b);
+        });
+      }
+      function update(){
+        slidesWrap.style.transform = `translateX(${-idx*100}%)`;
+        [...dotsWrap.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+      }
+      function go(n){ idx = (n + slides.length) % slides.length; update(); }
+      function resetAuto(){ clearInterval(auto); auto = setInterval(()=>{ if(!hover) go(idx+1); }, 4000); }
+      prev.addEventListener('click', ()=>{ go(idx-1); resetAuto(); });
+      next.addEventListener('click', ()=>{ go(idx+1); resetAuto(); });
+      wrapper.addEventListener('mouseenter', ()=>hover=true);
+      wrapper.addEventListener('mouseleave', ()=>hover=false);
+      renderDots(); update(); resetAuto();
+    }
+    /* slider dihapus: tidak ada inisialisasi */
+
+    // ======================
+    // DATA TARIF (dari Master)
+    // ======================
+    const ROUTES_BASE = [
+      {from:'Medan', to:'Pekanbaru', price:400000},
+      {from:'Medan', to:'Jambi', price:650000},
+      {from:'Medan', to:'Palembang', price:830000},
+      {from:'Medan', to:'Bandar Lampung', price:1080000},
+      {from:'Medan', to:'Jakarta', price:1300000},
+      {from:'Medan', to:'Bandung', price:1450000},
+      {from:'Medan', to:'Bogor', price:1500000},
+      {from:'Medan', to:'Semarang', price:1550000},
+      {from:'Medan', to:'Yogyakarta', price:1750000},
+      {from:'Medan', to:'Surabaya', price:1950000},
+      {from:'Medan', to:'Denpasar Bali', price:2100000},
+      {from:'Pekanbaru', to:'Jambi', price:270000},
+      {from:'Pekanbaru', to:'Palembang', price:430000},
+      {from:'Pekanbaru', to:'Bandar Lampung', price:680000},
+      {from:'Pekanbaru', to:'Jakarta', price:1050000},
+      {from:'Pekanbaru', to:'Bandung', price:1150000},
+      {from:'Pekanbaru', to:'Bogor', price:1200000},
+      {from:'Pekanbaru', to:'Semarang', price:1300000},
+      {from:'Pekanbaru', to:'Yogyakarta', price:1500000},
+      {from:'Pekanbaru', to:'Surabaya', price:1700000},
+      {from:'Pekanbaru', to:'Denpasar Bali', price:1900000},
+      {from:'Jambi', to:'Palembang', price:180000},
+      {from:'Jambi', to:'Bandar Lampung', price:430000},
+      {from:'Jambi', to:'Jakarta', price:780000},
+      {from:'Jambi', to:'Bandung', price:930000},
+      {from:'Jambi', to:'Bogor', price:980000},
+      {from:'Jambi', to:'Semarang', price:1100000},
+      {from:'Jambi', to:'Yogyakarta', price:1300000},
+      {from:'Jambi', to:'Surabaya', price:1500000},
+      {from:'Jambi', to:'Denpasar Bali', price:1700000},
+      {from:'Palembang', to:'Bandar Lampung', price:300000},
+      {from:'Palembang', to:'Jakarta', price:650000},
+      {from:'Palembang', to:'Bandung', price:700000},
+      {from:'Palembang', to:'Bogor', price:750000},
+      {from:'Palembang', to:'Semarang', price:900000},
+      {from:'Palembang', to:'Yogyakarta', price:1100000},
+      {from:'Palembang', to:'Surabaya', price:1300000},
+      {from:'Palembang', to:'Denpasar Bali', price:1500000},
+      {from:'Bandar Lampung', to:'Jakarta', price:350000},
+      {from:'Bandar Lampung', to:'Bandung', price:500000},
+      {from:'Bandar Lampung', to:'Bogor', price:550000},
+      {from:'Bandar Lampung', to:'Semarang', price:700000},
+      {from:'Bandar Lampung', to:'Yogyakarta', price:900000},
+      {from:'Bandar Lampung', to:'Surabaya', price:1100000},
+      {from:'Bandar Lampung', to:'Denpasar Bali', price:1300000},
+      {from:'Jakarta', to:'Bandung', price:250000},
+      {from:'Jakarta', to:'Bogor', price:300000},
+      {from:'Jakarta', to:'Semarang', price:350000},
+      {from:'Jakarta', to:'Yogyakarta', price:500000},
+      {from:'Jakarta', to:'Surabaya', price:650000},
+      {from:'Jakarta', to:'Denpasar Bali', price:800000},
+      {from:'Bandung', to:'Bogor', price:200000},
+      {from:'Bandung', to:'Semarang', price:350000},
+      {from:'Bandung', to:'Yogyakarta', price:450000},
+      {from:'Bandung', to:'Surabaya', price:650000},
+      {from:'Bandung', to:'Denpasar Bali', price:800000},
+      {from:'Semarang', to:'Yogyakarta', price:250000},
+      {from:'Semarang', to:'Surabaya', price:350000},
+      {from:'Semarang', to:'Denpasar Bali', price:500000},
+      {from:'Yogyakarta', to:'Surabaya', price:250000},
+      {from:'Yogyakarta', to:'Malang', price:400000},
+      {from:'Yogyakarta', to:'Pasuruan', price:500000},
+      {from:'Yogyakarta', to:'Denpasar Bali', price:550000},
+      {from:'Surabaya', to:'Yogyakarta', price:250000},
+      {from:'Surabaya', to:'Semarang', price:350000},
+      {from:'Surabaya', to:'Bandung', price:500000},
+      {from:'Surabaya', to:'Jakarta', price:550000},
+      {from:'Surabaya', to:'Tangerang', price:650000},
+      {from:'Surabaya', to:'Bandar Lampung', price:1000000},
+      {from:'Surabaya', to:'Palembang', price:1250000},
+      {from:'Surabaya', to:'Jambi', price:1430000},
+      {from:'Surabaya', to:'Pekanbaru', price:1680000},
+      {from:'Surabaya', to:'Medan', price:1980000},
+      {from:'Yogyakarta', to:'Semarang', price:250000},
+      {from:'Yogyakarta', to:'Bandung', price:450000},
+      {from:'Yogyakarta', to:'Jakarta', price:550000},
+      {from:'Yogyakarta', to:'Bandar Lampung', price:800000},
+      {from:'Yogyakarta', to:'Palembang', price:1050000},
+      {from:'Yogyakarta', to:'Jambi', price:1230000}, // koreksi ejaan dari "Yoygkarta"
+      {from:'Yogyakarta', to:'Pekanbaru', price:1480000},
+      {from:'Yogyakarta', to:'Medan', price:1880000},
+      {from:'Semarang', to:'Bandung', price:350000},
+      {from:'Semarang', to:'Jakarta', price:400000},
+      {from:'Semarang', to:'Bandar Lampung', price:750000},
+      {from:'Semarang', to:'Palembang', price:900000},
+      {from:'Semarang', to:'Jambi', price:1080000},
+      {from:'Semarang', to:'Pekanbaru', price:1330000},
+      {from:'Semarang', to:'Medan', price:1730000},
+      {from:'Bandung', to:'Jakarta', price:250000},
+      {from:'Bandung', to:'Bandar Lampung', price:600000},
+      {from:'Bandung', to:'Palembang', price:800000},
+      {from:'Bandung', to:'Jambi', price:1050000},
+      {from:'Bandung', to:'Pekanbaru', price:1300000},
+      {from:'Jakarta', to:'Bandar Lampung', price:350000},
+      {from:'Jakarta', to:'Palembang', price:650000},
+      {from:'Jakarta', to:'Jambi', price:900000},
+      {from:'Jakarta', to:'Pekanbaru', price:1150000},
+      {from:'Jakarta', to:'Medan', price:1450000},
+      {from:'Bandar Lampung', to:'Palembang', price:300000},
+      {from:'Bandar Lampung', to:'Jambi', price:430000},
+      {from:'Bandar Lampung', to:'Pekanbaru', price:680000},
+      {from:'Bandar Lampung', to:'Medan', price:980000},
+      {from:'Palembang', to:'Jambi', price:180000},
+      {from:'Palembang', to:'Pekanbaru', price:430000},
+      {from:'Palembang', to:'Medan', price:770000},
+      // duplikasi yang ada di daftar disatukan sekali saja
+      {from:'Jambi', to:'Pekanbaru', price:270000},
+      {from:'Jambi', to:'Medan', price:600000},
+      {from:'Jambi', to:'Aceh', price:900000},
+      {from:'Pekanbaru', to:'Medan', price:400000},
+    ]; 
+
+    // Tambahkan rute balik otomatis (jika belum ada)
+    const seen = new Set(ROUTES_BASE.map(r=>`${r.from}|${r.to}`));
+    const reversed = ROUTES_BASE.map(r=>({from:r.to, to:r.from, price:r.price}))
+      .filter(r=> !seen.has(`${r.from}|${r.to}`));
+    const ROUTES = [...ROUTES_BASE, ...reversed];
+
+    // helper format
+    const fmtIDR = n => (n||0).toLocaleString('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0});
+
+    // Build selects (asal & tujuan) di dalam form
+    const fromCities = Array.from(new Set(ROUTES.map(r=>r.from))).sort((a,b)=>a.localeCompare(b));
+    const asalSel = document.getElementById('asalSelect');
+    const tujuanSel = document.getElementById('tujuanSelect');
+
+    function fillAsal(){
+      asalSel.querySelectorAll('option:not([disabled])').forEach(o=>o.remove());
+      fromCities.forEach(c=>{
+        const o=document.createElement('option'); o.value=o.textContent=c; asalSel.appendChild(o);
+      });
+    }
+    function fillTujuan(){
+      tujuanSel.innerHTML = '<option value="" disabled selected>Pilih Tujuan</option>';
+      const from = asalSel.value;
+      const dests = Array.from(new Set(ROUTES.filter(r=>r.from===from).map(r=>r.to))).sort((a,b)=>a.localeCompare(b));
+      dests.forEach(c=>{
+        const o=document.createElement('option'); o.value=o.textContent=c; tujuanSel.appendChild(o);
+      });
+    }
+    asalSel && asalSel.addEventListener('change', ()=>{ fillTujuan(); document.getElementById('estPrice').textContent=''; });
+    tujuanSel && tujuanSel.addEventListener('change', ()=>{ document.getElementById('cekTarif').click(); });
+    fillAsal();
+
+    // Cek tarif pada form
+    document.getElementById('cekTarif').addEventListener('click', ()=>{
+      const asal = document.getElementById('asalSelect').value.trim();
+      const tujuan = document.getElementById('tujuanSelect').value.trim();
+      const r = ROUTES.find(x=> x.from.toLowerCase()===asal.toLowerCase() && x.to.toLowerCase()===tujuan.toLowerCase());
+      const el = document.getElementById('estPrice');
+      if(r){ el.textContent = `Perkiraan tarif rute ${r.from} → ${r.to}: ${fmtIDR(r.price)}.`; }
+      else { el.textContent = 'Rute tidak ditemukan di daftar tarif. Silakan hubungi admin untuk konfirmasi harga.'; }
+    });
+
+    const WA_NUMBER = '6289654649436';
+    document.getElementById('sendWa').addEventListener('click', ()=>{
+      const f = document.getElementById('orderForm');
+      const data = {nama:f.nama.value.trim(), telp:f.telp.value.trim(), asal:document.getElementById('asalSelect').value.trim(), tujuan:document.getElementById('tujuanSelect').value.trim(), tanggal:f.tanggal.value, penumpang:f.penumpang.value, jenis:f.jenis.value, catatan:f.catatan.value.trim()};
+      for (const [k,v] of Object.entries(data)){
+        if ((['catatan'].includes(k)) ) continue; if(!v){ alert('Mohon lengkapi semua data wajib.'); return; }
+      }
+      const match = ROUTES.find(x=> x.from.toLowerCase()===data.asal.toLowerCase() && x.to.toLowerCase()===data.tujuan.toLowerCase());
+      const priceLine = match ? `\n• Perkiraan Tarif: ${fmtIDR(match.price)}` : '';
+      const msg = `Halo Admin PT KING TRANS GROUP INDONESIA,\nSaya ingin melakukan pemesanan:\n\n• Nama: ${data.nama}\n• Telp: ${data.telp}\n• Layanan: ${data.jenis}\n• Rute: ${data.asal} → ${data.tujuan}\n• Tanggal: ${data.tanggal}\n• Penumpang: ${data.penumpang}${priceLine}\n• Catatan: ${data.catatan || '-'} \n\nMohon konfirmasi ketersediaan & harga. Terima kasih.`;
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    const side = document.getElementById('waLinkSide');
+    if (side) side.href = `https://wa.me/${'6281234567890'}`;
+  </script>
+</body>
+</html>
